@@ -573,6 +573,7 @@ function viewDashboard(){
       <div class="sec-hdr">
         <h2>Meus Treinamentos</h2>
         <div style="display:flex;gap:6px">
+          <button class="btn btn-dark btn-sm" onclick="exportarPresencasCSV()" title="Baixar CSV com todas as presenças">⬇️ Exportar CSV</button>
           <button class="btn btn-dark btn-sm" onclick="sincronizarTodasPresencas()" title="Buscar presenças de todos os treinamentos no SharePoint">☁️ Sincronizar Todas</button>
           <button class="btn btn-yellow btn-sm" onclick="go('novo')">+ Novo</button>
         </div>
@@ -643,6 +644,7 @@ function viewDashboard(){
     <div class="sec-hdr">
       <h2>Meus Treinamentos</h2>
       <div style="display:flex;gap:6px">
+        <button class="btn btn-dark btn-sm" onclick="exportarPresencasCSV()" title="Baixar CSV com todas as presenças">⬇️ Exportar CSV</button>
         <button class="btn btn-dark btn-sm" onclick="sincronizarTodasPresencas()" title="Buscar presenças de todos os treinamentos no SharePoint">☁️ Sincronizar Todas</button>
         <button class="btn btn-yellow btn-sm" onclick="go('novo')">+ Novo</button>
       </div>
@@ -1205,6 +1207,33 @@ async function sincronizarTodasPresencas(){
   const msg = erros ? `✅ ${totalNovos} novas · ${totalPres} no SP · ⚠️ ${erros} falha(s)` : `✅ ${totalNovos} novas importadas · ${totalPres} presenças no SharePoint`;
   toast(msg);
   render();
+}
+
+function exportarPresencasCSV(){
+  const d = db();
+  if(!d.presencas||!d.presencas.length){ toast('Nenhuma presença local. Clique em ☁️ Sincronizar Todas primeiro.'); return; }
+  const tMap={};
+  (d.treinamentos||[]).forEach(t=>{ tMap[t.id]={titulo:t.titulo||'',data:t.data||''}; });
+  const header = ['Treinamento','Data do Treinamento','Nome','Matrícula / CPF','E-mail','Registrado em'];
+  const rows = d.presencas.map(p=>{
+    const t = tMap[p.treinamentoId]||{titulo:'',data:''};
+    return [
+      '"'+(t.titulo||'').replace(/"/g,'""')+'"',
+      '"'+(t.data||'')+'"',
+      '"'+(p.nome||'').replace(/"/g,'""')+'"',
+      '"'+(p.matricula||'')+'"',
+      '"'+(p.email||'')+'"',
+      '"'+(p.registradoEm||'')+'"'
+    ].join(',');
+  });
+  const csv = '﻿'+header.join(',')+'\n'+rows.join('\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='presencas_gd_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('✅ CSV exportado com '+d.presencas.length+' presenças');
 }
 
 function salvarAta(treinamentoId){
