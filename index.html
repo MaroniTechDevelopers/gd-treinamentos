@@ -6,6 +6,7 @@
 <title>G&D Hub — Grupo Maroni</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter','Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh;color:#111827;-webkit-font-smoothing:antialiased}
@@ -1938,6 +1939,90 @@ function toast(msg){
 // ════════════════════════════════════════
 //  INIT — detecta modo (gestor vs. participante)
 // ════════════════════════════════════════
+//  MICROSOFT 365 — MSAL (Outlook Calendar)
+// ════════════════════════════════════════
+const MSAL_CONFIG = {
+  auth: {
+    clientId: 'd9286538-207f-4cbb-8ca0-5f8255f96478',
+    authority: 'https://login.microsoftonline.com/8babaf2b-248f-4651-98d6-1e5312fbe0f4',
+    redirectUri: 'https://maronitechdevelopers.github.io/gd-treinamentos/'
+  },
+  cache: { cacheLocation: 'sessionStorage' }
+};
+const GRAPH_SCOPES = ['Calendars.Read', 'User.Read'];
+
+let _msalApp = null;
+let _msalAccount = null;
+let _outlookEvents = [];
+
+function getMsalApp(){
+  if(!_msalApp && window.msal){
+    _msalApp = new msal.PublicClientApplication(MSAL_CONFIG);
+  }
+  return _msalApp;
+}
+
+async function outlookLogin(){
+  const app = getMsalApp();
+  if(!app){ toast('⚠️ Biblioteca MSAL não carregada. Aguarde e tente novamente.'); return; }
+  try{
+    const result = await app.loginPopup({ scopes: GRAPH_SCOPES, prompt: 'select_account' });
+    _msalAccount = result.account;
+    toast('✅ Conta Microsoft conectada: ' + _msalAccount.username);
+    await carregarEventosOutlook();
+    render();
+  } catch(e){
+    if(e.errorCode !== 'user_cancelled') toast('❌ Erro ao conectar: ' + (e.message||e));
+  }
+}
+
+async function outlookLogout(){
+  const app = getMsalApp();
+  if(app && _msalAccount){
+    await app.logoutPopup({ account: _msalAccount }).catch(()=>{});
+  }
+  _msalAccount = null;
+  _outlookEvents = [];
+  toast('Desconectado do Microsoft 365');
+  render();
+}
+
+async function getGraphToken(){
+  const app = getMsalApp();
+  if(!app || !_msalAccount) return null;
+  try{
+    const result = await app.acquireTokenSilent({ scopes: GRAPH_SCOPES, account: _msalAccount });
+    return result.accessToken;
+  } catch(e){
+    try{
+      const result = await app.acquireTokenPopup({ scopes: GRAPH_SCOPES, account: _msalAccount });
+      return result.accessToken;
+    } catch(e2){ return null; }
+  }
+}
+
+async function carregarEventosOutlook(){
+  const token = await getGraphToken();
+  if(!token){ _outlookEvents = []; return; }
+  try{
+    const hoje = new Date();
+    const inicio = new Date(hoje); inicio.setDate(inicio.getDate() - 7);
+    const fim = new Date(hoje); fim.setDate(fim.getDate() + 30);
+    const url = `https://graph.microsoft.com/v1.0/me/calendarView?startDateTime=${inicio.toISOString()}&endDateTime=${fim.toISOString()}&$select=subject,start,end,location,isOnlineMeeting,onlineMeeting,organizer&$orderby=start/dateTime&$top=50`;
+    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
+    if(!r.ok){ _outlookEvents = []; return; }
+    const data = await r.json();
+    _outlookEvents = data.value || [];
+  } catch(e){ _outlookEvents = []; }
+}
+
+function _fmtEvtDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}) + ' ' + d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ════════════════════════════════════════
 //  MÓDULO REUNIÕES — VIEWS
 // ════════════════════════════════════════
 function viewReunioes(){
@@ -1966,6 +2051,35 @@ function viewReunioes(){
       <h2>Minhas Reuniões</h2>
       <button class="btn btn-yellow btn-sm" onclick="go('reuniao_nova')">+ Nova Reunião</button>
     </div>
+    <!-- OUTLOOK CALENDAR -->
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:.85rem;font-weight:700;color:#111827;margin-bottom:2px">📅 Agenda do Outlook</div>
+          <div style="font-size:.75rem;color:#9ca3af">${_msalAccount ? '✅ Conectado como <strong>'+_msalAccount.username+'</strong>' : 'Conecte sua conta Microsoft para ver seus eventos'}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          ${_msalAccount
+            ? `<button class="btn btn-dark btn-sm" onclick="carregarEventosOutlook().then(()=>render())">🔄 Atualizar</button>
+               <button class="btn btn-outline btn-sm" onclick="outlookLogout()">Desconectar</button>`
+            : `<button class="btn btn-yellow btn-sm" onclick="outlookLogin()">🔗 Conectar Outlook</button>`}
+        </div>
+      </div>
+      ${_msalAccount && _outlookEvents.length > 0 ? `
+      <div style="margin-top:14px;border-top:1px solid #f3f4f6;padding-top:12px">
+        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#9ca3af;margin-bottom:8px">Próximos 30 dias · últimos 7 dias</div>
+        ${_outlookEvents.map(e=>`
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #f9fafb;cursor:pointer" onclick="criarReuniaoDeEvento(${JSON.stringify(e).replace(/"/g,'&quot;')})">
+          <div style="min-width:7px;height:7px;border-radius:50%;background:#f5c800;margin-top:5px;flex-shrink:0"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:.82rem;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.subject||'(sem título)')}</div>
+            <div style="font-size:.73rem;color:#6b7280">${_fmtEvtDate(e.start?.dateTime||e.start?.date)} ${e.location?.displayName?'· '+esc(e.location.displayName):''} ${e.isOnlineMeeting?'· 🖥️ Online':''}</div>
+          </div>
+          <div style="font-size:.68rem;color:#d1d5db;white-space:nowrap">+ Usar</div>
+        </div>`).join('')}
+      </div>` : _msalAccount ? `<div style="margin-top:12px;font-size:.8rem;color:#9ca3af;text-align:center">Nenhum evento nos próximos 30 dias.</div>` : ''}
+    </div>
+
     ${reunioes.length===0?`<div class="empty"><div class="empty-ico">🎙️</div><h3>Nenhuma reunião criada</h3><p>Clique em "+ Nova Reunião" para começar.</p></div>`
     :reunioes.map(r=>{
       const dc=fmtDataCurta(r.data);
@@ -2130,6 +2244,21 @@ function salvarReuniaoNova(){
   saveDb(d);
   toast('✅ Reunião criada!');
   go('reunioes');
+}
+
+function criarReuniaoDeEvento(evt){
+  const d = dbEnsure(db());
+  const start = new Date(evt.start?.dateTime || evt.start?.date);
+  const titulo = evt.subject || 'Reunião';
+  const data = start.toISOString().slice(0,10);
+  const hora = start.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const local = evt.location?.displayName || '';
+  const tipo = evt.isOnlineMeeting ? 'online' : 'presencial';
+  const r = { id:uid(), gestorId:S.gestorId, titulo, data, hora, tipo, local, pauta:'', participantes:'', status:'agendada', criadaEm:new Date().toISOString() };
+  d.reunioes.push(r);
+  saveDb(d);
+  toast('✅ Reunião criada a partir do evento do Outlook');
+  go('reuniao_det', r.id);
 }
 
 function excluirReuniao(id){
