@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
-<title>Treinamentos G&D — Grupo Maroni</title>
+<title>G&D Hub — Grupo Maroni</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
@@ -202,6 +202,74 @@ hr{border:none;border-top:1px solid #f3f4f6;margin:14px 0}
   .fab{display:none}
   #ata-transcricao{border:1px solid #e5e7eb!important;min-height:0!important;cursor:default!important;outline:none!important}
 }
+
+/* ── MÓDULO TABS ── */
+.mod-tabs{background:#111827;display:flex;border-bottom:2px solid rgba(255,255,255,.08)}
+.mod-tab{flex:1;text-align:center;padding:9px 0;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.45);cursor:pointer;letter-spacing:.04em;text-transform:uppercase;border:none;background:none;font-family:inherit;transition:color .15s;position:relative}
+.mod-tab.active{color:#f5c800}
+.mod-tab.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:#f5c800;border-radius:1px 1px 0 0}
+.mod-tab:hover:not(.active){color:rgba(255,255,255,.7)}
+
+/* ── REUNIÕES — LISTA ── */
+.r-item{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.04);display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .12s,box-shadow .15s;border-left:3px solid #e5e7eb}
+.r-item:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.09)}
+.r-item[data-tipo="presencial"]{border-left-color:#8b5cf6}
+.r-item[data-tipo="online"]{border-left-color:#0ea5e9}
+.r-item[data-tipo="hibrida"]{border-left-color:#f59e0b}
+.r-info{flex:1;min-width:0}
+.r-titulo{font-weight:700;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#111827}
+.r-meta{font-size:.73rem;color:#9ca3af;margin-top:2px}
+.r-badge-tipo{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.63rem;font-weight:700;letter-spacing:.03em}
+.r-badge-presencial{background:#ede9fe;color:#6d28d9}
+.r-badge-online{background:#e0f2fe;color:#0369a1}
+.r-badge-hibrida{background:#fef3c7;color:#92400e}
+
+/* ── SESSÃO DE GRAVAÇÃO ── */
+.rec-wrap{max-width:880px;margin:0 auto;padding:0 16px 100px}
+.rec-hero{background:linear-gradient(135deg,#111827 0%,#1f2937 100%);border-radius:16px;padding:28px 24px 24px;margin-bottom:16px;position:relative;overflow:hidden}
+.rec-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 20%,rgba(245,200,0,.08) 0%,transparent 60%)}
+.rec-timer{font-size:3rem;font-weight:900;color:#fff;letter-spacing:.06em;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.rec-status-row{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;animation:recPulse 1.2s ease-in-out infinite}
+@keyframes recPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.rec-dot.paused{background:#f5c800;animation:none}
+.rec-dot.off{background:#6b7280;animation:none}
+.rec-status-lbl{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.04em}
+.rec-chips{display:flex;gap:8px;flex-wrap:wrap}
+.rec-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:4px 12px;font-size:.72rem;color:rgba(255,255,255,.65);font-weight:600}
+.rec-chip.on{background:rgba(245,200,0,.15);border-color:rgba(245,200,0,.3);color:#f5c800}
+.rec-chip.screen-on{background:rgba(14,165,233,.15);border-color:rgba(14,165,233,.3);color:#38bdf8}
+.rec-controls-row{display:flex;gap:10px;flex-wrap:wrap}
+.rec-btn{flex:1;min-width:120px;padding:12px 16px;border-radius:11px;border:none;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.rec-btn-mic{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.18)}
+.rec-btn-mic:hover{background:rgba(255,255,255,.18)}
+.rec-btn-mic.on{background:rgba(245,200,0,.2);border-color:#f5c800;color:#f5c800}
+.rec-btn-screen{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.18)}
+.rec-btn-screen:hover{background:rgba(255,255,255,.18)}
+.rec-btn-screen.on{background:rgba(14,165,233,.2);border-color:#38bdf8;color:#38bdf8}
+.rec-btn-stop{background:#dc2626;color:#fff}
+.rec-btn-stop:hover{background:#b91c1c}
+
+/* ── TRANSCRIÇÃO ── */
+.transcript-card{background:#fff;border-radius:14px;padding:0;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.04);overflow:hidden}
+.transcript-hdr{background:#f9fafb;border-bottom:1px solid #f3f4f6;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.transcript-hdr-title{font-size:.8rem;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:.06em}
+.transcript-body{padding:16px 18px;min-height:180px;max-height:360px;overflow-y:auto;scroll-behavior:smooth}
+.transcript-interim{color:#9ca3af;font-size:.85rem;line-height:1.6;font-style:italic}
+.transcript-final{color:#111827;font-size:.85rem;line-height:1.7}
+.transcript-seg{display:flex;gap:10px;margin-bottom:10px}
+.transcript-seg-time{font-size:.68rem;color:#9ca3af;white-space:nowrap;padding-top:3px;font-variant-numeric:tabular-nums;min-width:38px}
+.transcript-seg-text{flex:1;font-size:.85rem;color:#1f2937;line-height:1.6}
+.transcript-empty{text-align:center;padding:36px 20px;color:#9ca3af;font-size:.85rem}
+.transcript-empty-ico{font-size:2.5rem;margin-bottom:8px}
+
+/* ── ATA REUNIÃO ── */
+.ata-r-section{background:#f9fafb;border-radius:10px;padding:14px 16px;margin-bottom:12px;border:1px solid #f3f4f6}
+.ata-r-section-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#9ca3af;margin-bottom:8px}
+.ata-r-acao{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid #e5e7eb}
+.ata-r-acao:last-child{border-bottom:none}
+.ata-r-acao-ico{flex-shrink:0;font-size:.9rem;margin-top:2px}
+.ata-r-acao-txt{font-size:.83rem;color:#374151;line-height:1.5}
 </style>
 </head>
 <body>
@@ -227,10 +295,10 @@ function cfg(){ try{ const s=JSON.parse(localStorage.getItem(CFG_KEY)||'{}'); re
 function saveCfg(c){ localStorage.setItem(CFG_KEY, JSON.stringify(c)); }
 
 function db(){
-  try{ return JSON.parse(localStorage.getItem(DB_KEY)||'null') || {gestores:[],treinamentos:[],presencas:[],atas:[]}; }
-  catch(e){ return {gestores:[],treinamentos:[],presencas:[],atas:[]}; }
+  try{ return JSON.parse(localStorage.getItem(DB_KEY)||'null') || {gestores:[],treinamentos:[],presencas:[],atas:[],reunioes:[],transcricoes:[]}; }
+  catch(e){ return {gestores:[],treinamentos:[],presencas:[],atas:[],reunioes:[],transcricoes:[]}; }
 }
-function dbEnsure(d){ if(!d.atas) d.atas=[]; return d; }
+function dbEnsure(d){ if(!d.atas) d.atas=[]; if(!d.reunioes) d.reunioes=[]; if(!d.transcricoes) d.transcricoes=[]; return d; }
 
 function saveDb(d){
   const json=JSON.stringify(d);
@@ -317,14 +385,18 @@ function gestor(){ return db().gestores.find(g => g.id === S.gestorId); }
 function render(){
   const root = document.getElementById('root');
   switch(S.view){
-    case 'login':     root.innerHTML = viewLogin(); break;
-    case 'dashboard': root.innerHTML = viewDashboard(); break;
-    case 'novo':      root.innerHTML = viewForm(null); break;
-    case 'editar':    root.innerHTML = viewForm(S.param); break;
-    case 'detalhe':   root.innerHTML = viewDetalhe(S.param); setupQR(); break;
-    case 'ata':       root.innerHTML = viewAta(S.param); setupAtaQR(); break;
-    case 'config':    root.innerHTML = viewConfig(); break;
-    default:          root.innerHTML = viewLogin();
+    case 'login':          root.innerHTML = viewLogin(); break;
+    case 'dashboard':      root.innerHTML = viewDashboard(); break;
+    case 'novo':           root.innerHTML = viewForm(null); break;
+    case 'editar':         root.innerHTML = viewForm(S.param); break;
+    case 'detalhe':        root.innerHTML = viewDetalhe(S.param); setupQR(); break;
+    case 'ata':            root.innerHTML = viewAta(S.param); setupAtaQR(); break;
+    case 'config':         root.innerHTML = viewConfig(); break;
+    case 'reunioes':       root.innerHTML = viewReunioes(); break;
+    case 'reuniao_nova':   root.innerHTML = viewReuniaoNova(); break;
+    case 'reuniao_det':    root.innerHTML = viewReuniaoDetalhe(S.param); break;
+    case 'reuniao_gravar': root.innerHTML = viewReuniaoGravar(S.param); setupGravacao(S.param); break;
+    default:               root.innerHTML = viewLogin();
   }
 }
 
@@ -341,8 +413,8 @@ function viewLogin(){
           <img src="${_LOGO_SRC}" style="height:46px;display:block" alt="Grupo Maroni"/>
           <div>
             <div style="font-size:.68rem;font-weight:700;letter-spacing:.14em;color:#f5c800;text-transform:uppercase;margin-bottom:3px">Grupo Maroni</div>
-            <div style="font-size:1rem;font-weight:800;color:#fff;line-height:1.2">Gestão de Treinamentos</div>
-            <div style="font-size:.72rem;color:rgba(255,255,255,.45);margin-top:3px;font-weight:500">G&amp;D · Área de Treinamentos</div>
+            <div style="font-size:1rem;font-weight:800;color:#fff;line-height:1.2">G&amp;D Hub</div>
+            <div style="font-size:.72rem;color:rgba(255,255,255,.45);margin-top:3px;font-weight:500">Gestão &amp; Desenvolvimento · Grupo Maroni</div>
           </div>
         </div>
       </div>
@@ -564,6 +636,10 @@ function viewDashboard(){
     const gestoresAtivos = d.gestores.filter(gg=>todos.some(t=>t.gestorId===gg.id));
     return `
     ${appBar(g)}
+    <div class="mod-tabs no-print">
+      <button class="mod-tab active" onclick="go('dashboard')">📋 Treinamentos</button>
+      <button class="mod-tab" onclick="go('reunioes')">🎙️ Reuniões</button>
+    </div>
     <div class="page" style="padding-top:20px">
 
       <!-- ── MEUS TREINAMENTOS ── -->
@@ -637,6 +713,10 @@ function viewDashboard(){
 
   return `
   ${appBar(g)}
+  <div class="mod-tabs no-print">
+    <button class="mod-tab active" onclick="go('dashboard')">📋 Treinamentos</button>
+    <button class="mod-tab" onclick="go('reunioes')">🎙️ Reuniões</button>
+  </div>
   <div class="page" style="padding-top:20px">
     <div class="stats-row">
       <div class="stat-box"><div class="stat-icon" style="background:#f3f4f6">📋</div><div class="stat-num">${meus.length}</div><div class="stat-lbl">Total</div></div>
@@ -1831,7 +1911,7 @@ function appBar(g, subtitle){
       ${backHtml}
       <div onclick="go('dashboard')" style="cursor:pointer;display:flex;align-items:center;gap:9px">
         ${LOGO('white','#1a1a1a','30px')}
-        <span class="app-bar-title">${subtitle||'Treinamentos G&D'}</span>
+        <span class="app-bar-title">${subtitle||'G&amp;D Hub'}</span>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:4px">
@@ -1857,6 +1937,466 @@ function toast(msg){
 
 // ════════════════════════════════════════
 //  INIT — detecta modo (gestor vs. participante)
+// ════════════════════════════════════════
+//  MÓDULO REUNIÕES — VIEWS
+// ════════════════════════════════════════
+function viewReunioes(){
+  const g = gestor(); if(!g){ go('login'); return ''; }
+  const d = dbEnsure(db());
+  const reunioes = (d.reunioes||[]).filter(r=>r.gestorId===g.id||g.gerente)
+    .sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+  const hoje = new Date().toISOString().slice(0,10);
+  const upcoming = reunioes.filter(r=>r.data>=hoje&&r.status!=='encerrada').length;
+  const encerradas = reunioes.filter(r=>r.status==='encerrada').length;
+  const tipoBadge = t=>({presencial:'r-badge-presencial',online:'r-badge-online',hibrida:'r-badge-hibrida'}[t]||'r-badge-presencial');
+  const tipoLabel = t=>({presencial:'Presencial',online:'Online',hibrida:'Híbrida'}[t]||'Presencial');
+  return `
+  ${appBar(g)}
+  <div class="mod-tabs no-print">
+    <button class="mod-tab" onclick="go('dashboard')">📋 Treinamentos</button>
+    <button class="mod-tab active" onclick="go('reunioes')">🎙️ Reuniões</button>
+  </div>
+  <div class="page" style="padding-top:20px">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-icon" style="background:#f3f4f6">🗂️</div><div class="stat-num">${reunioes.length}</div><div class="stat-lbl">Total</div></div>
+      <div class="stat-box"><div class="stat-icon" style="background:#dbeafe">📅</div><div class="stat-num" style="color:#1d4ed8">${upcoming}</div><div class="stat-lbl">Próximas</div></div>
+      <div class="stat-box"><div class="stat-icon" style="background:#d1fae5">✅</div><div class="stat-num" style="color:#059669">${encerradas}</div><div class="stat-lbl">Encerradas</div></div>
+    </div>
+    <div class="sec-hdr">
+      <h2>Minhas Reuniões</h2>
+      <button class="btn btn-yellow btn-sm" onclick="go('reuniao_nova')">+ Nova Reunião</button>
+    </div>
+    ${reunioes.length===0?`<div class="empty"><div class="empty-ico">🎙️</div><h3>Nenhuma reunião criada</h3><p>Clique em "+ Nova Reunião" para começar.</p></div>`
+    :reunioes.map(r=>{
+      const dc=fmtDataCurta(r.data);
+      const trans=(d.transcricoes||[]).filter(t=>t.reuniaoId===r.id);
+      return `<div class="r-item" data-tipo="${r.tipo||'presencial'}" onclick="go('reuniao_det','${r.id}')">
+        <div class="t-date"><div class="t-date-d">${dc.dia}</div><div class="t-date-m">${dc.mes}</div></div>
+        <div class="r-info">
+          <div class="r-titulo">${esc(r.titulo)}</div>
+          <div class="r-meta">${r.hora||''} ${r.local?'· '+esc(r.local):''} · <span class="r-badge-tipo ${tipoBadge(r.tipo)}">${tipoLabel(r.tipo)}</span></div>
+        </div>
+        <div class="t-cnt">${trans.length}<small>${trans.length===1?'sessão':'sessões'}</small></div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function viewReuniaoNova(){
+  const g = gestor(); if(!g){ go('login'); return ''; }
+  return `
+  ${appBar(g,'reunioes','← Reuniões',null,'Reuniões')}
+  <div class="page" style="padding-top:20px">
+    <div class="card">
+      <div class="card-title">Nova Reunião</div>
+      <div class="fg"><label class="fl">Título da Reunião *</label><input class="fc" id="r-titulo" placeholder="Ex: Reunião de Planejamento Mensal"></div>
+      <div class="f-row">
+        <div class="fg"><label class="fl">Data *</label><input class="fc" id="r-data" type="date"></div>
+        <div class="fg"><label class="fl">Horário</label><input class="fc" id="r-hora" type="time"></div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label class="fl">Tipo</label>
+          <select class="fc" id="r-tipo">
+            <option value="presencial">Presencial</option>
+            <option value="online">Online</option>
+            <option value="hibrida">Híbrida</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Local / Link</label><input class="fc" id="r-local" placeholder="Sala ou link da reunião"></div>
+      </div>
+      <div class="fg"><label class="fl">Pauta (opcional)</label><textarea class="fc" id="r-pauta" rows="4" placeholder="Liste os tópicos a serem discutidos..."></textarea></div>
+      <div class="fg"><label class="fl">Participantes (opcional)</label><input class="fc" id="r-parts" placeholder="Nomes separados por vírgula"></div>
+      <div class="mt-3 flex gap-2">
+        <button class="btn btn-outline" onclick="go('reunioes')">Cancelar</button>
+        <button class="btn btn-yellow" onclick="salvarReuniaoNova()">Criar Reunião</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewReuniaoDetalhe(id){
+  const g = gestor(); if(!g){ go('login'); return ''; }
+  const d = dbEnsure(db());
+  const r = (d.reunioes||[]).find(x=>x.id===id);
+  if(!r){ go('reunioes'); return ''; }
+  const trans = (d.transcricoes||[]).filter(t=>t.reuniaoId===id).sort((a,b)=>b.iniciadaEm.localeCompare(a.iniciadaEm));
+  const tipoBadge = t=>({presencial:'r-badge-presencial',online:'r-badge-online',hibrida:'r-badge-hibrida'}[t]||'r-badge-presencial');
+  const tipoLabel = t=>({presencial:'Presencial',online:'Online',hibrida:'Híbrida'}[t]||'Presencial');
+  return `
+  ${appBar(g,'reunioes','← Reuniões',null,'Reuniões')}
+  <div class="page" style="padding-top:20px">
+    <div class="card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px">
+        <div>
+          <div style="font-size:1.1rem;font-weight:800;color:#111827;margin-bottom:5px">${esc(r.titulo)}</div>
+          <div style="font-size:.8rem;color:#6b7280">${fmtData(r.data)} ${r.hora?'· '+r.hora:''} ${r.local?'· '+esc(r.local):''}
+            <span class="r-badge-tipo ${tipoBadge(r.tipo)} ml-2" style="margin-left:8px">${tipoLabel(r.tipo)}</span>
+          </div>
+        </div>
+        <button class="btn btn-yellow btn-sm" onclick="go('reuniao_gravar','${id}')">🎙️ Gravar Sessão</button>
+      </div>
+      ${r.pauta?`<div class="ata-r-section"><div class="ata-r-section-title">📋 Pauta</div><div style="font-size:.85rem;color:#374151;white-space:pre-wrap">${esc(r.pauta)}</div></div>`:''}
+      ${r.participantes?`<div class="ata-r-section"><div class="ata-r-section-title">👥 Participantes</div><div style="font-size:.85rem;color:#374151">${esc(r.participantes)}</div></div>`:''}
+    </div>
+    <div class="sec-hdr"><h2>Sessões gravadas</h2></div>
+    ${trans.length===0?`<div class="empty"><div class="empty-ico">🎙️</div><h3>Nenhuma sessão ainda</h3><p>Clique em "Gravar Sessão" para iniciar.</p></div>`
+    :trans.map(t=>`
+      <div class="card" style="cursor:pointer" onclick="verTranscricao('${t.id}')">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-weight:700;font-size:.9rem;margin-bottom:3px">🎙️ Sessão ${new Date(t.iniciadaEm).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</div>
+            <div style="font-size:.75rem;color:#9ca3af">${t.duracao||'—'} · ${(t.texto||'').split(' ').length} palavras transcritas</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-dark btn-sm" onclick="event.stopPropagation();exportarTranscricao('${t.id}')">⬇️ Exportar</button>
+            <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();excluirTranscricao('${t.id}','${id}')">🗑️</button>
+          </div>
+        </div>
+        ${t.acoes&&t.acoes.length?`<div style="margin-top:12px"><div class="ata-r-section-title" style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#9ca3af;margin-bottom:6px">⚡ Encaminhamentos detectados</div>${t.acoes.slice(0,3).map(a=>`<div class="ata-r-acao"><span class="ata-r-acao-ico">→</span><span class="ata-r-acao-txt">${esc(a)}</span></div>`).join('')}${t.acoes.length>3?`<div style="font-size:.72rem;color:#9ca3af;margin-top:4px">+${t.acoes.length-3} mais...</div>`:''}</div>`:''}
+      </div>`).join('')}
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <button class="btn btn-danger btn-sm" onclick="excluirReuniao('${id}')">🗑️ Excluir Reunião</button>
+    </div>
+  </div>`;
+}
+
+function viewReuniaoGravar(id){
+  const g = gestor(); if(!g){ go('login'); return ''; }
+  const d = dbEnsure(db());
+  const r = (d.reunioes||[]).find(x=>x.id===id);
+  if(!r){ go('reunioes'); return ''; }
+  return `
+  ${appBar(g,'reuniao_det','← Reunião',id,'Reuniões')}
+  <div class="rec-wrap" style="padding-top:16px">
+    <div class="rec-hero">
+      <div style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">🎙️ SESSÃO DE GRAVAÇÃO</div>
+      <div style="font-size:.95rem;font-weight:800;color:#fff;margin-bottom:16px">${esc(r.titulo)}</div>
+      <div class="rec-timer" id="rec-timer">00:00:00</div>
+      <div class="rec-status-row">
+        <span class="rec-dot off" id="rec-dot"></span>
+        <span class="rec-status-lbl" id="rec-status-lbl">Aguardando início</span>
+        <span class="rec-chip" id="chip-mic">🎤 Microfone</span>
+        <span class="rec-chip" id="chip-screen">🖥️ Tela</span>
+      </div>
+      <div class="rec-controls-row">
+        <button class="rec-btn rec-btn-mic" id="btn-mic" onclick="toggleMicRec()">🎤 Iniciar transcrição</button>
+        <button class="rec-btn rec-btn-screen" id="btn-screen" onclick="toggleScreenRec()">🖥️ Gravar tela</button>
+        <button class="rec-btn rec-btn-stop" onclick="finalizarSessao('${id}')">⏹️ Finalizar e salvar</button>
+      </div>
+    </div>
+
+    <div class="transcript-card">
+      <div class="transcript-hdr">
+        <span class="transcript-hdr-title">📝 Transcrição em tempo real</span>
+        <span style="font-size:.72rem;color:#9ca3af" id="word-count">0 palavras</span>
+      </div>
+      <div class="transcript-body" id="transcript-body">
+        <div class="transcript-empty">
+          <div class="transcript-empty-ico">🎤</div>
+          <div>Clique em <strong>"Iniciar transcrição"</strong> e fale — a transcrição aparece aqui em tempo real.</div>
+          <div style="margin-top:6px;font-size:.78rem;color:#d1d5db">Funciona no Chrome com microfone ativado · português do Brasil</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <div style="font-size:.78rem;font-weight:700;color:#374151;margin-bottom:8px">💡 Dicas de uso</div>
+      <div style="font-size:.78rem;color:#6b7280;line-height:1.7">
+        • <strong>Transcrição</strong>: fale claramente em português — o sistema reconhece automaticamente<br>
+        • <strong>Gravar tela</strong>: captura a tela + áudio do sistema para reuniões online (Zoom, Teams, Meet)<br>
+        • Ao finalizar, o sistema detecta encaminhamentos e gera a ATA automaticamente<br>
+        • O arquivo de gravação de tela é baixado automaticamente no seu computador
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════
+//  MÓDULO REUNIÕES — LÓGICA
+// ════════════════════════════════════════
+
+function salvarReuniaoNova(){
+  const titulo = document.getElementById('r-titulo')?.value?.trim();
+  const data   = document.getElementById('r-data')?.value;
+  const hora   = document.getElementById('r-hora')?.value||'';
+  const tipo   = document.getElementById('r-tipo')?.value||'presencial';
+  const local  = document.getElementById('r-local')?.value?.trim()||'';
+  const pauta  = document.getElementById('r-pauta')?.value?.trim()||'';
+  const parts  = document.getElementById('r-parts')?.value?.trim()||'';
+  if(!titulo){ toast('⚠️ Informe o título da reunião'); return; }
+  if(!data)  { toast('⚠️ Informe a data da reunião'); return; }
+  const d = dbEnsure(db());
+  d.reunioes.push({ id:uid(), gestorId:S.gestorId, titulo, data, hora, tipo, local, pauta, participantes:parts, status:'agendada', criadaEm:new Date().toISOString() });
+  saveDb(d);
+  toast('✅ Reunião criada!');
+  go('reunioes');
+}
+
+function excluirReuniao(id){
+  if(!confirm('Excluir esta reunião e todas as transcrições?')) return;
+  const d = dbEnsure(db());
+  d.reunioes = d.reunioes.filter(r=>r.id!==id);
+  d.transcricoes = (d.transcricoes||[]).filter(t=>t.reuniaoId!==id);
+  saveDb(d); toast('Reunião excluída'); go('reunioes');
+}
+
+function excluirTranscricao(tid, rid){
+  if(!confirm('Excluir esta sessão?')) return;
+  const d = dbEnsure(db());
+  d.transcricoes = (d.transcricoes||[]).filter(t=>t.id!==tid);
+  saveDb(d); toast('Sessão excluída'); go('reuniao_det', rid);
+}
+
+function verTranscricao(tid){
+  const d = dbEnsure(db());
+  const t = (d.transcricoes||[]).find(x=>x.id===tid);
+  if(!t) return;
+  const acosHtml = t.acoes&&t.acoes.length ? `<hr style="margin:14px 0"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#9ca3af;margin-bottom:8px">⚡ Encaminhamentos detectados</div>${t.acoes.map(a=>`<div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #f3f4f6"><span style="color:#f5c800;font-size:.9rem">→</span><span style="font-size:.83rem;color:#374151">${esc(a)}</span></div>`).join('')}` : '';
+  modal(`<h3>📝 Transcrição da Sessão</h3>
+    <div style="font-size:.73rem;color:#9ca3af;margin-bottom:12px">${new Date(t.iniciadaEm).toLocaleString('pt-BR')} · ${t.duracao||'—'}</div>
+    <div style="background:#f9fafb;border-radius:9px;padding:12px 14px;max-height:280px;overflow-y:auto;font-size:.83rem;line-height:1.7;color:#1f2937;white-space:pre-wrap">${esc(t.texto||'(sem texto)')}</div>
+    ${acosHtml}
+    <div class="m-foot">
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">Fechar</button>
+      <button class="btn btn-dark btn-sm" onclick="closeModal();exportarTranscricao('${tid}')">⬇️ Exportar</button>
+    </div>`);
+}
+
+function exportarTranscricao(tid){
+  const d = dbEnsure(db());
+  const t = (d.transcricoes||[]).find(x=>x.id===tid);
+  if(!t) return;
+  const r = (d.reunioes||[]).find(x=>x.id===t.reuniaoId)||{titulo:'Reunião'};
+  const acosStr = t.acoes&&t.acoes.length ? '\n\n== ENCAMINHAMENTOS DETECTADOS ==\n'+t.acoes.map((a,i)=>`${i+1}. ${a}`).join('\n') : '';
+  const content = `REUNIÃO: ${r.titulo}\nDATA: ${fmtData(r.data)} ${r.hora||''}\nSESSÃO: ${new Date(t.iniciadaEm).toLocaleString('pt-BR')}\nDURAÇÃO: ${t.duracao||'—'}\n\n== TRANSCRIÇÃO ==\n${t.texto||'(sem texto)'}${acosStr}`;
+  const blob = new Blob(['﻿'+content],{type:'text/plain;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url;
+  a.download=`transcricao_${r.titulo.replace(/[^a-z0-9]/gi,'_').toLowerCase()}_${t.iniciadaEm.slice(0,10)}.txt`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('✅ Transcrição exportada');
+}
+
+// ════════════════════════════════════════
+//  GRAVAÇÃO & TRANSCRIÇÃO (Web Speech API + MediaRecorder)
+// ════════════════════════════════════════
+let _recState = { recognition:null, mediaRecorder:null, screenStream:null, micStream:null, timer:null, seconds:0, segments:[], interimEl:null, running:false, screenActive:false };
+
+function setupGravacao(reuniaoId){
+  _recState = { recognition:null, mediaRecorder:null, screenStream:null, micStream:null, timer:null, seconds:0, segments:[], running:false, screenActive:false };
+}
+
+function _timerStr(s){ const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`; }
+
+function _updateWordCount(){
+  const all = _recState.segments.map(s=>s.text).join(' ');
+  const wc = all.trim() ? all.trim().split(/\s+/).length : 0;
+  const el = document.getElementById('word-count');
+  if(el) el.textContent = wc+' palavras';
+}
+
+function _appendSegment(text, isFinal){
+  const body = document.getElementById('transcript-body');
+  if(!body) return;
+  // Limpar mensagem inicial
+  const empty = body.querySelector('.transcript-empty');
+  if(empty) empty.remove();
+
+  if(isFinal){
+    if(_recState.interimEl){ _recState.interimEl.remove(); _recState.interimEl=null; }
+    if(!text.trim()) return;
+    const seg = { text: text.trim(), time: _timerStr(_recState.seconds) };
+    _recState.segments.push(seg);
+    const div = document.createElement('div');
+    div.className = 'transcript-seg';
+    div.innerHTML = `<span class="transcript-seg-time">${seg.time}</span><span class="transcript-seg-text">${esc(seg.text)}</span>`;
+    body.appendChild(div);
+    _updateWordCount();
+  } else {
+    if(!_recState.interimEl){
+      _recState.interimEl = document.createElement('div');
+      _recState.interimEl.className = 'transcript-interim';
+      body.appendChild(_recState.interimEl);
+    }
+    _recState.interimEl.textContent = text;
+  }
+  body.scrollTop = body.scrollHeight;
+}
+
+async function toggleMicRec(){
+  const btn = document.getElementById('btn-mic');
+  const dot = document.getElementById('rec-dot');
+  const lbl = document.getElementById('rec-status-lbl');
+  const chip = document.getElementById('chip-mic');
+
+  if(_recState.running){
+    // Pausar
+    if(_recState.recognition){ try{ _recState.recognition.stop(); }catch(e){} }
+    clearInterval(_recState.timer);
+    _recState.running = false;
+    btn.textContent='🎤 Retomar transcrição'; btn.classList.remove('on');
+    dot.className='rec-dot paused'; lbl.textContent='Pausado';
+    chip.className='rec-chip'; chip.textContent='🎤 Microfone';
+    return;
+  }
+
+  // Iniciar
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SpeechRecognition){ toast('❌ Seu browser não suporta transcrição. Use o Google Chrome.'); return; }
+
+  try{
+    // Pedir permissão de microfone
+    _recState.micStream = await navigator.mediaDevices.getUserMedia({audio:true}).catch(()=>null);
+  } catch(e){}
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'pt-BR';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = (event)=>{
+    let interim='', final='';
+    for(let i=event.resultIndex; i<event.results.length; i++){
+      const t = event.results[i][0].transcript;
+      if(event.results[i].isFinal) final+=t+' ';
+      else interim+=t;
+    }
+    if(final) _appendSegment(final.trim(), true);
+    if(interim) _appendSegment(interim, false);
+  };
+
+  recognition.onerror = (e)=>{
+    if(e.error==='no-speech') return;
+    if(e.error==='aborted') return;
+    toast('⚠️ Erro de reconhecimento: '+e.error);
+  };
+
+  recognition.onend = ()=>{
+    // Reiniciar automaticamente se ainda ativo
+    if(_recState.running){ try{ recognition.start(); }catch(e){} }
+  };
+
+  recognition.start();
+  _recState.recognition = recognition;
+  _recState.running = true;
+
+  // Timer
+  if(!_recState.timer){
+    _recState.timer = setInterval(()=>{
+      _recState.seconds++;
+      const el=document.getElementById('rec-timer');
+      if(el) el.textContent=_timerStr(_recState.seconds);
+    },1000);
+  }
+
+  btn.textContent='⏸️ Pausar transcrição'; btn.classList.add('on');
+  dot.className='rec-dot'; lbl.textContent='Transcrevendo...';
+  chip.className='rec-chip on'; chip.textContent='🎤 Ativo';
+}
+
+async function toggleScreenRec(){
+  const btn = document.getElementById('btn-screen');
+  const chip = document.getElementById('chip-screen');
+
+  if(_recState.screenActive){
+    // Parar gravação de tela
+    if(_recState.mediaRecorder && _recState.mediaRecorder.state!=='inactive'){
+      _recState.mediaRecorder.stop();
+    }
+    if(_recState.screenStream){ _recState.screenStream.getTracks().forEach(t=>t.stop()); _recState.screenStream=null; }
+    _recState.screenActive=false;
+    btn.textContent='🖥️ Gravar tela'; btn.classList.remove('on');
+    chip.className='rec-chip'; chip.textContent='🖥️ Tela';
+    return;
+  }
+
+  try{
+    const displayStream = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:true});
+    const chunks=[];
+
+    // Tentar mixar áudio do microfone com o da tela
+    let stream = displayStream;
+    try{
+      const micStream = _recState.micStream || await navigator.mediaDevices.getUserMedia({audio:true});
+      const ctx = new AudioContext();
+      const dest = ctx.createMediaStreamDestination();
+      if(displayStream.getAudioTracks().length){ ctx.createMediaStreamSource(displayStream).connect(dest); }
+      ctx.createMediaStreamSource(micStream).connect(dest);
+      stream = new MediaStream([...displayStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    }catch(e){ /* usa stream sem microfone */ }
+
+    _recState.screenStream = displayStream;
+    const mr = new MediaRecorder(stream, {mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm'});
+    mr.ondataavailable = e=>{ if(e.data.size>0) chunks.push(e.data); };
+    mr.onstop = ()=>{
+      const blob = new Blob(chunks,{type:'video/webm'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const nome = document.querySelector('.rec-wrap')?.dataset?.titulo||'reuniao';
+      a.href=url; a.download=`gravacao_${new Date().toISOString().slice(0,10)}.webm`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('✅ Gravação de tela salva no computador');
+    };
+
+    // Parar automaticamente se o usuário parar o compartilhamento
+    displayStream.getVideoTracks()[0].onended = ()=>toggleScreenRec();
+
+    mr.start(2000); // chunk a cada 2s
+    _recState.mediaRecorder = mr;
+    _recState.screenActive = true;
+    btn.textContent='⏹️ Parar gravação'; btn.classList.add('on');
+    chip.className='rec-chip screen-on'; chip.textContent='🖥️ Gravando';
+    toast('🖥️ Gravação de tela iniciada');
+  }catch(e){
+    if(e.name!=='NotAllowedError') toast('❌ Erro ao gravar tela: '+(e.message||e));
+  }
+}
+
+function _detectarAcoes(texto){
+  const frases = texto.split(/[.!?]+/).map(f=>f.trim()).filter(f=>f.length>10);
+  const kws = /\b(ficou de|vai|irá|deverá|deve|precisa|encaminhar|providenciar|verificar|confirmar|agendar|enviar|contactar|aprovar|analisar|elaborar|apresentar|retornar|definir|decidir)\b/i;
+  return frases.filter(f=>kws.test(f)).slice(0,20);
+}
+
+function finalizarSessao(reuniaoId){
+  if(!_recState.segments.length && !confirm('Nenhuma fala foi transcrita. Salvar mesmo assim?')) return;
+
+  // Parar reconhecimento e timer
+  if(_recState.recognition){ try{ _recState.recognition.stop(); }catch(e){} _recState.recognition=null; }
+  clearInterval(_recState.timer);
+  _recState.running=false;
+
+  // Parar gravação de tela se ativa
+  if(_recState.screenActive){ toggleScreenRec(); }
+
+  const textoFinal = _recState.segments.map(s=>s.text).join(' ').trim();
+  const acoes = _detectarAcoes(textoFinal);
+  const duracao = _timerStr(_recState.seconds);
+
+  const d = dbEnsure(db());
+  d.transcricoes.push({
+    id: uid(),
+    reuniaoId,
+    texto: textoFinal,
+    segmentos: _recState.segments,
+    acoes,
+    duracao,
+    iniciadaEm: new Date(Date.now() - _recState.seconds*1000).toISOString(),
+    encerradaEm: new Date().toISOString()
+  });
+
+  // Marcar reunião como encerrada
+  const r = d.reunioes.find(x=>x.id===reuniaoId);
+  if(r && r.status==='agendada') r.status='encerrada';
+
+  saveDb(d);
+  toast(`✅ Sessão salva · ${duracao} · ${_recState.segments.length} falas`);
+  go('reuniao_det', reuniaoId);
+}
+
 // ════════════════════════════════════════
 const urlParams = new URLSearchParams(location.search);
 const inscricaoId = urlParams.get('inscricao');
